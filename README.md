@@ -1,10 +1,10 @@
 # DEAD HAND — every card you discard hunts you
 
-![make.fun competition](https://make.fun/badge/best-card-game-20261218-0000.svg)
-![make.fun rank](https://make.fun/badge/best-card-game-20261218-0000/kerry2803/dead-hand-card-game/rank.svg)
-![make.fun reward](https://make.fun/badge/best-card-game-20261218-0000/kerry2803/dead-hand-card-game/reward.svg)
+[![make.fun · best-card-game-20261218-0000](https://make.fun/badge/best-card-game-20261218-0000.svg)](https://make.fun/bounty/best-card-game-20261218-0000?utm_source=github&utm_medium=readme&utm_campaign=best-card-game-20261218-0000)
+[![rank](https://make.fun/badge/best-card-game-20261218-0000/kerry2803/dead-hand-card-game/rank.svg)](https://make.fun/bounty/best-card-game-20261218-0000/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-card-game-20261218-0000)
+[![reward](https://make.fun/badge/best-card-game-20261218-0000/kerry2803/dead-hand-card-game/reward.svg)](https://make.fun/bounty/best-card-game-20261218-0000?utm_source=github&utm_medium=readme&utm_campaign=best-card-game-20261218-0000)
 
-Bounty: https://make.fun/c/best-card-game-20261218-0000
+Bounty: https://make.fun/bounty/best-card-game-20261218-0000
 
 A complete roguelike card game that plays offline in a desktop browser from its own files —
 **240 procedural cards, 36 relic jokers, 12 rival dealers, 8 antes**.
