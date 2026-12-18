@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DEAD HAND — every card you discard hunts you · 240 cards, 36 relic jokers, 12 rival dealers, 8 antes</title>
+<style>
+:root{--ink:#17102a;--plum:#241243;--felt:#1d5c46;--felt2:#14402f;--bone:#fff6e3;--paper:#fffdf6;
+--gold:#ffc94d;--acid:#8dff57;--blood:#ff4d5e;--sky:#6fd3ff;--mut:#d8cdf5;--line:#4a3577}
+*{box-sizing:border-box}html,body{margin:0;padding:0}
+body{background:radial-gradient(1100px 700px at 50% -10%,#3b1d6e,var(--ink) 70%);color:var(--bone);
+font-family:Georgia,'Times New Roman',serif;min-height:100vh;touch-action:manipulation;overscroll-behavior:contain;
+font-variant-numeric:tabular-nums}
+button{font:inherit;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+#app{max-width:1280px;margin:0 auto;padding:14px 18px 18px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-size:15px;letter-spacing:.22em;color:var(--mut)} .brand b{color:var(--gold);font-size:19px}
+.hud{display:flex;gap:8px;flex-wrap:wrap}
+.pill{background:#2c1854;border:1px solid var(--line);border-radius:999px;padding:5px 13px;font-size:15px;color:var(--bone)}
+.pill b{color:var(--gold)} .pill .lab{color:var(--mut);font-size:12px;letter-spacing:.12em}
+h1{font-size:84px;margin:6px 0 0;line-height:.95;letter-spacing:.01em;text-shadow:0 6px 0 #0c0620}
+h1 .dead{color:var(--blood)} h1 .hand{color:var(--gold)}
+.tag{font-size:27px;margin:8px 0 4px;color:var(--bone)} .tag b{color:var(--acid)}
+.scale{display:flex;gap:10px;justify-content:center;margin:16px 0;flex-wrap:wrap}
+.stat{background:#2c1854;border:2px solid var(--line);border-radius:14px;padding:10px 22px;text-align:center}
+.stat .n{font-size:38px;color:var(--gold);font-weight:bold;line-height:1}
+.stat .l{font-size:13px;letter-spacing:.14em;color:var(--mut)}
+.center{text-align:center}
+.bigbtn{background:var(--gold);color:#241243;border:0;border-radius:14px;padding:15px 42px;font-size:23px;font-weight:bold;
+box-shadow:0 6px 0 #9a6a00;transition:transform .12s,opacity .12s}
+.bigbtn:hover{transform:translateY(-2px)} .bigbtn:active{transform:translateY(2px)}
+.ghost{background:transparent;color:var(--bone);border:2px solid var(--line);border-radius:12px;padding:10px 22px;font-size:17px}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px auto;max-width:1050px;text-align:left}
+.how div{background:rgba(44,24,84,.75);border:1px solid var(--line);border-radius:14px;padding:13px 16px;font-size:16.5px;line-height:1.45}
+.how b{color:var(--acid)} .how .step{color:var(--gold);letter-spacing:.15em;font-size:12px}
+.roster{color:var(--mut);font-size:14.5px;margin-top:14px;line-height:1.6}
+.roster b{color:var(--bone)}
+input.seed{background:#120a28;color:var(--bone);border:2px solid var(--line);border-radius:10px;padding:9px 12px;font:inherit;width:130px;text-align:center}
+/* table */
+.table{background:radial-gradient(900px 520px at 50% 38%,var(--felt),var(--felt2) 78%);border:6px solid #5a3a1a;
+border-radius:26px;padding:14px 18px 16px;box-shadow:inset 0 0 90px rgba(0,0,0,.55),0 14px 34px rgba(0,0,0,.5);margin-top:10px}
+.rival{display:grid;grid-template-columns:190px 1fr 300px;gap:16px;align-items:start}
+.dealer{text-align:center}
+.face{width:118px;height:118px;margin:0 auto;border-radius:50%;background:radial-gradient(circle at 38% 32%,#ffe9c4,#e8b07d 72%);
+border:5px solid var(--blood);position:relative;box-shadow:0 8px 20px rgba(0,0,0,.5)}
+.face .hat{position:absolute;left:8px;right:8px;top:-16px;height:34px;background:#17102a;border-radius:50% 50% 8px 8px;border-bottom:7px solid var(--gold)}
+.face .eye{position:absolute;top:52px;width:15px;height:19px;background:#17102a;border-radius:50%}
+.face .eye.l{left:32px}.face .eye.r{right:32px}
+.face .eye::after{content:"";position:absolute;left:3px;top:3px;width:5px;height:5px;background:#fff;border-radius:50%}
+.face .mouth{position:absolute;left:38px;right:38px;bottom:24px;height:14px;border-bottom:5px solid #7a2b1d;border-radius:50%}
+.dname{font-size:21px;font-weight:bold;margin-top:7px;color:var(--bone)}
+.dtitle{font-size:13.5px;color:#cfe8d8;font-style:italic}
+.intent{background:#3d0f1e;border:2px solid var(--blood);border-radius:14px;padding:10px 14px;font-size:16.5px;line-height:1.4}
+.intent .lab{color:#ffb3ba;letter-spacing:.16em;font-size:12px;font-weight:bold}
+.intent b{color:var(--gold)} .intent .next{color:#f3c9cd;font-size:14px}
+.blindbox{background:rgba(10,6,28,.72);border:2px solid var(--gold);border-radius:14px;padding:10px 14px;text-align:center}
+.blindbox .lab{color:var(--mut);letter-spacing:.16em;font-size:12px}
+.blindbox .blind{font-size:34px;color:var(--gold);font-weight:bold;line-height:1.1}
+.bar{height:16px;background:#120a28;border:1px solid var(--line);border-radius:999px;overflow:hidden;margin:7px 0 4px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--sky),var(--acid));transition:width .5s}
+.blindbox .prog{font-size:16px}
+.huntrow{margin-top:10px;background:rgba(61,15,30,.55);border:2px dashed var(--blood);border-radius:16px;padding:8px 12px 10px}
+.huntrow .hlab{font-size:14px;letter-spacing:.13em;color:#ffb3ba;font-weight:bold}
+.huntrow .hlab b{color:var(--acid)}
+.huntcards{display:flex;gap:9px;margin-top:7px;min-height:86px;align-items:center;flex-wrap:wrap}
+.huntcard{width:62px;height:84px;background:#2a2138;border:2px solid var(--blood);border-radius:9px;color:#ffd9dc;
+position:relative;text-align:center;padding-top:16px;transform:rotate(-3deg);box-shadow:0 5px 12px rgba(0,0,0,.55)}
+.huntcard:nth-child(even){transform:rotate(3deg) translateY(3px)}
+.huntcard .eyes{position:absolute;top:5px;left:0;right:0;font-size:13px;color:var(--acid);letter-spacing:5px}
+.huntcard .r{font-size:24px;font-weight:bold;line-height:1}
+.huntcard .hp{position:absolute;bottom:4px;left:0;right:0;font-size:12.5px;color:var(--acid);font-weight:bold}
+.huntempty{color:#e9cdd1;font-size:16px;font-style:italic}
+.scoreburst{text-align:center;min-height:64px;margin:6px 0 2px}
+.burst{display:inline-block;background:#120a28;border:3px solid var(--gold);border-radius:16px;padding:7px 26px;
+font-size:31px;font-weight:bold;box-shadow:0 0 34px rgba(255,201,77,.45)}
+.burst .chips{color:var(--sky)} .burst .mult{color:var(--blood)} .burst .tot{color:var(--gold)}
+.burst .hname{font-size:17px;color:var(--mut);letter-spacing:.12em}
+.handlab{display:flex;justify-content:space-between;align-items:baseline;margin-top:4px;position:relative;z-index:2;text-shadow:0 1px 3px #000,0 0 8px #000}
+.handlab .t{letter-spacing:.14em;font-size:13.5px;color:#cfe8d8;font-weight:bold}
+.handlab .sel{font-size:17px;color:var(--gold)}
+.hand{display:flex;gap:10px;justify-content:center;margin-top:22px;flex-wrap:wrap}
+.card{width:118px;height:164px;background:linear-gradient(160deg,var(--paper),#f3e5c3);color:#241243;border:3px solid #c9b083;
+border-radius:13px;position:relative;padding:8px 9px;text-align:left;box-shadow:0 7px 16px rgba(0,0,0,.5);
+transition:transform .14s,box-shadow .14s}
+.card:hover{transform:translateY(-6px)}
+.card.sel{transform:translateY(-18px);border-color:var(--gold);box-shadow:0 0 0 3px var(--gold),0 16px 26px rgba(0,0,0,.55)}
+.card .corner{font-size:25px;font-weight:bold;line-height:1}
+.card .suit{font-size:42px;text-align:center;line-height:1.1}
+.card.red{color:#b3122e}
+.card .cname{font-size:12.5px;text-align:center;color:#4a3577;line-height:1.25;min-height:31px}
+.card .tagchip{position:absolute;bottom:7px;left:7px;right:7px;text-align:center;font-size:12px;font-weight:bold;
+border-radius:999px;padding:2px 4px;background:#241243;color:var(--gold)}
+.card .key{position:absolute;top:7px;right:9px;font-size:12px;background:#e7dcc0;border-radius:5px;padding:1px 6px;color:#4a3577}
+.card.foil-gilt{border-color:#d9a400;background:linear-gradient(160deg,#fff3cf,#f7dc8a)}
+.card.foil-holo{border-color:#6fd3ff;background:linear-gradient(160deg,#eaf9ff,#f6e3ff 55%,#e2ffe9)}
+.card.foil-prism{border-color:var(--blood);background:linear-gradient(160deg,#ffe9ec,#fff3cf 45%,#e2ffe9 80%)}
+.actions{display:flex;gap:11px;justify-content:center;margin-top:15px;flex-wrap:wrap;align-items:center}
+.act{border:0;border-radius:13px;padding:13px 30px;font-size:19px;font-weight:bold;transition:transform .12s,opacity .12s}
+.act:hover{transform:translateY(-2px)} .act:disabled{opacity:.42;cursor:not-allowed;transform:none}
+.play{background:var(--acid);color:#12330a;box-shadow:0 5px 0 #3f7d1e}
+.disc{background:var(--blood);color:#fff;box-shadow:0 5px 0 #7d1220}
+.util{background:#2c1854;color:var(--bone);border:2px solid var(--line);padding:11px 20px;font-size:16.5px}
+.relics{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.relics .lab{letter-spacing:.14em;font-size:12.5px;color:var(--mut)}
+.relic{background:#2c1854;border:2px solid var(--gold);border-radius:11px;padding:5px 11px;font-size:14.5px;color:var(--bone)}
+.relic b{color:var(--gold)}
+.log{margin-top:11px;background:rgba(10,6,28,.66);border:1px solid var(--line);border-radius:12px;padding:9px 14px;
+font-size:15.5px;line-height:1.5;color:#efe8ff;min-height:46px}
+.log b{color:var(--acid)} .log .bad{color:#ffb3ba}
+/* shop / map / end */
+h2{font-size:44px;margin:12px 0 4px;text-align:center} h2 .g{color:var(--gold)}
+.sub{text-align:center;color:var(--mut);font-size:18px;margin:2px 0 14px}
+.shop{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:1020px;margin:0 auto}
+.offer{background:linear-gradient(170deg,#33205f,#1d103f);border:3px solid var(--gold);border-radius:18px;padding:18px;text-align:center}
+.offer .icon{font-size:56px;line-height:1.1}
+.offer .rname{font-size:24px;font-weight:bold;color:var(--gold)}
+.offer .rar{letter-spacing:.16em;font-size:12px;color:var(--sky)}
+.offer p{font-size:16.5px;line-height:1.45;min-height:72px;color:#efe8ff}
+.offer .cost{font-size:20px;margin-bottom:10px}.offer .cost b{color:var(--acid)}
+.map{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;max-width:1080px;margin:8px auto}
+.node{background:#241243;border:3px solid var(--line);border-radius:16px;padding:14px;text-align:center;position:relative}
+.node.cur{border-color:var(--gold);box-shadow:0 0 26px rgba(255,201,77,.4)}
+.node.done{border-color:var(--acid)} .node.boss{border-color:var(--blood)}
+.node .ante{letter-spacing:.16em;font-size:12px;color:var(--mut)}
+.node .who{font-size:20px;font-weight:bold;margin:4px 0}
+.node .bl{color:var(--gold);font-size:19px}
+.node .st{font-size:14px;margin-top:5px;color:var(--mut)} .node.cur .st{color:var(--gold);font-weight:bold}
+.node.done .st{color:var(--acid);font-weight:bold}
+.endbox{max-width:760px;margin:26px auto;background:#241243;border:3px solid var(--gold);border-radius:22px;padding:30px;text-align:center}
+.endbox .big{font-size:62px;margin:0} .endbox p{font-size:19px;line-height:1.55;color:#efe8ff}
+#autotest{background:#0d2b12;border:2px solid var(--acid);border-radius:14px;padding:16px 20px;font-family:ui-monospace,Menlo,monospace;
+font-size:15px;line-height:1.65;white-space:pre-wrap;color:#d9ffd0;max-width:900px;margin:18px auto}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style></head>
+<body><div id="app" role="main"></div>
+<script>
+'use strict';
+/* DEAD HAND — Builder B variant. One binding system: poker scoring vs escalating blinds,
+   and every card you discard joins the rival's hunting hand with HP, then strikes next ante. */
+const $=s=>document.querySelector(s);
+const fmt=n=>Math.round(n).toLocaleString('en-US');
+function mulberry(seed){let a=seed>>>0;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);
+t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const SUITS=[{s:'♠',n:'Spades',red:false},{s:'♥',n:'Hearts',red:true},{s:'♦',n:'Diamonds',red:true},{s:'♣',n:'Clubs',red:false}];
+const RANKS=['2','3','4','5','6','7','8','9','10','J','Q','K','A'];
+const rankVal=r=>r==='A'?11:(r==='K'||r==='Q'||r==='J')?10:parseInt(r,10);
+const rankNum=r=>RANKS.indexOf(r)+2;
+const FOILS=[{id:'plain',lab:'',bonus:0},{id:'gilt',lab:'★ GILT +10 chips',bonus:10},
+{id:'holo',lab:'✦ HOLO +4 mult',bonus:0},{id:'prism',lab:'◆ PRISM ×1.5 mult',bonus:0}];
+const EDITIONS=['','of Embers','of Tides','of Thorns','of Coins','of Graves','of Stars','of Teeth','of Hours'];
+/* 240 procedural cards: 52 base ranks/suits cycled through foils + editions, seeded shuffle. */
+function buildDeck(rng){const deck=[];for(let i=0;i<240;i++){const suit=SUITS[i%4],rank=RANKS[Math.floor(i/4)%13];
+const foil=FOILS[Math.floor(i/52)%4],ed=EDITIONS[Math.floor(i/13)%9];
+deck.push({id:i,suit:suit.s,suitName:suit.n,red:suit.red,rank,foil:foil.id,foilLab:foil.lab,foilBonus:foil.bonus,
+edition:ed,chips:rankVal(rank)+foil.bonus,name:rank+suit.s+(ed?' '+ed:'')})}
+for(let i=deck.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]]}return deck}
+/* 36 relic jokers — stacking modifiers, each a real rule in scoreHand. */
+const RELICS=[
+['Graveyard Bell','🔔','+30 chips on every hand','chips',30,'common'],['Widow’s Veil','🕸️','+6 mult on every hand','mult',6,'common'],
+['Coffin Nail','📌','+12 mult if your hand holds an Ace','multAce',12,'common'],['Moth Lantern','🏮','+8 mult for Pairs and Two Pair','multPair',8,'common'],
+['Salt Circle','🧂','Hunted cards strike for half damage','salt',0,'rare'],['Iron Rosary','📿','+1 hand every ante','hands',1,'rare'],
+['Second Shovel','🪏','+1 discard every ante','discards',1,'rare'],['Funeral Coins','🪙','Earn +$3 after every ante','money',3,'common'],
+['Glass Eye','👁️','×2 mult on Flushes','xFlush',2,'rare'],['Bone Dice','🎲','×2 mult on Straights','xStraight',2,'rare'],
+['Wax Heart','🕯️','+40 chips per Heart played','chipsHeart',40,'common'],['Thorn Crown','👑','+40 chips per Spade played','chipsSpade',40,'common'],
+['Drowned Bell','🔱','+40 chips per Club played','chipsClub',40,'common'],['Ruby Tooth','♦️','+40 chips per Diamond played','chipsDiamond',40,'common'],
+['Hanged Man','🪢','+5 mult for every card in the hunt pile','multHunt',5,'rare'],['Pale Horse','🐴','×3 mult on Four of a Kind or better','xBig',3,'legendary'],
+['Mirror Shard','🪞','Pairs count as Three of a Kind for chips','mirror',0,'rare'],['Widowmaker','🗡️','+18 mult when you play exactly 5 cards','multFive',18,'rare'],
+['Ash Urn','⚱️','Discarding heals nothing — it pays $1 per card','discardMoney',1,'common'],['Night Ledger','📒','Interest: +$1 per $5 held after each ante','interest',0,'common'],
+['Saint’s Finger','☝️','+90 chips on Full Houses','chipsFull',90,'rare'],['Black Candle','🖤','×1.5 mult while the hunt pile holds 3+ cards','xHunt',1.5,'rare'],
+['Grave Soil','🌱','+15 chips for every relic you own','chipsRelic',15,'common'],['Moon Dial','🌙','+10 mult on the last hand of an ante','multLast',10,'common'],
+['Vulture Feather','🪶','+7 mult if you discarded this ante','multDiscarded',7,'common'],['Cracked Halo','😇','Save one fatal hunt strike per run','halo',0,'legendary'],
+['Tomb Key','🗝️','Shop relics cost $2 less','discount',2,'common'],['Blood Ink','🩸','+3 mult per face card played','multFace',3,'common'],
+['Fog Horn','📯','+60 chips, −nothing. Honest fog.','chips',60,'common'],['Widow’s Ring','💍','×2 mult on Two Pair','xTwoPair',2,'rare'],
+['Executioner Hood','🎭','+25 mult against boss dealers (antes 4 and 8)','multBoss',25,'rare'],['Plague Mask','🐦‍⬛','Hunted cards lose 3 HP each ante','plague',3,'rare'],
+['Golden Shroud','✨','×1.5 mult on every hand','xAll',1.5,'legendary'],['Cold Hearth','🧊','+2 mult per card left in hand unplayed','multHeld',2,'common'],
+['Last Rites','✝️','+120 chips on Royal / Straight Flush','chipsRoyal',120,'rare'],['Dead Man’s Hand','💀','Aces and 8s: +20 mult each (the famous pair)','multDead',20,'legendary']
+].map((r,i)=>({id:i,name:r[0],icon:r[1],desc:r[2],kind:r[3],val:r[4],rarity:r[5],cost:r[5]==='legendary'?9:r[5]==='rare'?6:4}));
+/* 12 rival dealers — telegraphed intent patterns + a discard-hunt rule each. */
+const DEALERS=[
+['MOTHER VEX','the undertaker who never blinks','Your discards gain +3 HP','tax'],['OLD CASINO','he dealt to your grandfather','Steals $2 after each hand','steal'],
+['THE WIDOW','she collects wedding rings and Aces','Hearts score half chips','curse♥'],['BROTHER THORN','a priest of the green felt','Spades score half chips','curse♠'],
+['LADY LEDGER','every debt is written twice','Blind rises 10% if you discard','ledger'],['THE FERRYMAN','he charges the dead in chips','Each discard costs $1','ferry'],
+['SISTER STATIC','her laugh breaks radios','Random suit cursed each hand','static'],['KING OF ASH','boss of the fourth ante','Hunted cards strike twice','boss'],
+['THE CARTOGRAPHER','she maps where you will die','Your best card is marked: −mult','mark'],['DOCTOR MOLAR','he pulls teeth and straights','Straights score half','molar'],
+['THE AUCTIONEER','sold! to the corpse in front','Relics in the next shop cost +$2','auction'],['THE DEAD DEALER','boss of the eighth ante. He is you.','Every discard hunts at double HP','finalboss']
+].map((d,i)=>({id:i,name:d[0],title:d[1],rule:d[2],kind:d[3]}));
+const BLINDS=[300,700,1600,3800,9000,22000,55000,140000];
+const HANDS={ 'High Card':[5,1],'Pair':[10,2],'Two Pair':[20,2],'Three of a Kind':[30,3],'Straight':[30,4],
+'Flush':[35,4],'Full House':[40,4],'Four of a Kind':[60,7],'Straight Flush':[100,8],'Royal Flush':[140,10]};
+function evaluate(cards){if(!cards.length)return{name:'—',chips:0,mult:0,scoring:[]};
+const counts={};cards.forEach(c=>counts[c.rank]=(counts[c.rank]||0)+1);
+const groups=Object.entries(counts).sort((a,b)=>b[1]-a[1]||rankNum(b[0])-rankNum(a[0]));
+const flush=cards.length===5&&cards.every(c=>c.suit===cards[0].suit);
+const nums=[...new Set(cards.map(c=>rankNum(c.rank)))].sort((a,b)=>a-b);
+const wheel=JSON.stringify(nums)==='[2,3,4,5,14]';
+const straight=cards.length===5&&nums.length===5&&(nums[4]-nums[0]===4||wheel);
+let name,scoring=cards;
+if(straight&&flush&&nums[0]===10)name='Royal Flush';
+else if(straight&&flush)name='Straight Flush';
+else if(groups[0][1]===4){name='Four of a Kind';scoring=cards.filter(c=>c.rank===groups[0][0])}
+else if(groups[0][1]===3&&groups[1]&&groups[1][1]===2)name='Full House';
+else if(flush)name='Flush';else if(straight)name='Straight';
+else if(groups[0][1]===3){name='Three of a Kind';scoring=cards.filter(c=>c.rank===groups[0][0])}
+else if(groups[0][1]===2&&groups[1]&&groups[1][1]===2){name='Two Pair';scoring=cards.filter(c=>counts[c.rank]===2)}
+else if(groups[0][1]===2){name='Pair';scoring=cards.filter(c=>c.rank===groups[0][0])}
+else{name='High Card';scoring=[[...cards].sort((a,b)=>rankNum(b.rank)-rankNum(a.rank))[0]]}
+const[chips,mult]=HANDS[name];return{name,chips,mult,scoring}}
+let S=null;
+function newRun(seed){const rng=mulberry(seed);const dealerOrder=[...DEALERS];
+for(let i=dealerOrder.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[dealerOrder[i],dealerOrder[j]]=[dealerOrder[j],dealerOrder[i]]}
+/* antes 4 and 8 are always the two bosses */
+const antes=dealerOrder.filter(d=>d.kind!=='boss'&&d.kind!=='finalboss').slice(0,6);
+antes.splice(3,0,DEALERS[7]);antes.push(DEALERS[11]);
+S={seed,rng,deck:buildDeck(rng),deckPos:0,hand:[],sel:new Set(),relics:[],money:8,lives:3,ante:0,
+score:0,handsLeft:4,discardsLeft:3,hunt:[],huntNext:[],antes,discardedThisAnte:0,intentIdx:0,
+screen:'title',log:[],lastBurst:null,shop:[],totalScore:0,handsPlayed:0,cardsDiscarded:0,haloUsed:false,auctionTax:0};
+return S}
+const dealer=()=>S.antes[S.ante];
+const blind=()=>Math.round(BLINDS[S.ante]*(dealer().kind==='ledger'&&S.discardedThisAnte>0?1.1:1));
+const has=k=>S.relics.filter(r=>r.kind===k);
+function draw(n){while(S.hand.length<n&&S.deckPos<S.deck.length)S.hand.push(S.deck[S.deckPos++])}
+function startAnte(){S.score=0;S.handsLeft=4+has('hands').length;S.discardsLeft=3+has('discards').length;
+S.discardedThisAnte=0;S.intentIdx=0;S.hand=[];S.sel.clear();S.lastBurst=null;
+/* THE HUNT STRIKES: last ante's discards attack now */
+let strikeLog='';
+if(S.huntNext.length){let dmg=S.huntNext.reduce((a,c)=>a+c.hp,0);
+if(has('salt').length)dmg=Math.ceil(dmg/2);
+if(has('plague').length)dmg=Math.max(0,dmg-has('plague').length*3*S.huntNext.length);
+S.hunt=S.huntNext;S.huntNext=[];
+if(dmg>=BLINDS[S.ante]*0.9&&has('halo').length&&!S.haloUsed){S.haloUsed=true;strikeLog='😇 <b>Cracked Halo</b> shatters — the fatal hunt strike is refused!'}
+else{S.money=Math.max(0,S.money-Math.ceil(dmg/40));S.score-=dmg;
+strikeLog=`👁️ <b>THE HUNT STRIKES:</b> ${S.hunt.length} discarded cards attack for <span class="bad">−${fmt(dmg)} score</span> and steal $${Math.ceil(dmg/40)}. They stay on the table, watching.`}
+}else S.hunt=[];
+draw(8);S.screen='table';
+S.log=[`⚰️ <b>Ante ${S.ante+1} of 8</b> — ${dealer().name}, ${dealer().title}. Blind <b>${fmt(blind())}</b>. Rule: ${dealer().rule}.`];
+if(strikeLog)S.log.push(strikeLog)}
+function scoreHand(cards){const ev=evaluate(cards);let chips=ev.chips+ev.scoring.reduce((a,c)=>a+c.chips,0);
+let mult=ev.mult;const notes=[];
+const cursed=dealer()&&(dealer().kind==='curse♥'?'♥':dealer().kind==='curse♠'?'♠':
+dealer().kind==='static'?SUITS[S.intentIdx%4].s:null);
+if(cursed){const lost=ev.scoring.filter(c=>c.suit===cursed).reduce((a,c)=>a+Math.floor(c.chips/2),0);
+if(lost){chips-=lost;notes.push(`${dealer().name} curses ${cursed}: −${lost} chips`)}}
+if(dealer()&&dealer().kind==='mark'&&ev.scoring.length){const best=Math.max(...ev.scoring.map(c=>c.chips));
+chips-=Math.floor(best/2);notes.push(`THE CARTOGRAPHER marked your best card: −${Math.floor(best/2)} chips`)}
+if(dealer()&&dealer().kind==='molar'&&ev.name.includes('Straight')){chips=Math.floor(chips/2);notes.push('Doctor Molar pulls your straight: chips halved')}
+cards.forEach(c=>{if(c.foil==='holo'){mult+=4;notes.push(c.name+' HOLO +4 mult')}
+if(c.foil==='prism'){mult*=1.5;notes.push(c.name+' PRISM ×1.5 mult')}});
+for(const r of S.relics){const v=r.val;switch(r.kind){
+case 'chips':chips+=v;break;case 'mult':mult+=v;break;
+case 'multAce':if(cards.some(c=>c.rank==='A'))mult+=v;break;
+case 'multPair':if(ev.name==='Pair'||ev.name==='Two Pair')mult+=v;break;
+case 'xFlush':if(ev.name==='Flush'||ev.name.includes('Flush'))mult*=v;break;
+case 'xStraight':if(ev.name.includes('Straight'))mult*=v;break;
+case 'chipsHeart':chips+=v*cards.filter(c=>c.suit==='♥').length;break;
+case 'chipsSpade':chips+=v*cards.filter(c=>c.suit==='♠').length;break;
+case 'chipsClub':chips+=v*cards.filter(c=>c.suit==='♣').length;break;
+case 'chipsDiamond':chips+=v*cards.filter(c=>c.suit==='♦').length;break;
+case 'multHunt':mult+=v*S.hunt.length;break;
+case 'xBig':if(['Four of a Kind','Straight Flush','Royal Flush'].includes(ev.name))mult*=v;break;
+case 'mirror':if(ev.name==='Pair')chips+=30;break;
+case 'multFive':if(cards.length===5)mult+=v;break;
+case 'chipsFull':if(ev.name==='Full House')chips+=v;break;
+case 'xHunt':if(S.hunt.length>=3)mult*=v;break;
+case 'chipsRelic':chips+=v*S.relics.length;break;
+case 'multLast':if(S.handsLeft===1)mult+=v;break;
+case 'multDiscarded':if(S.discardedThisAnte>0)mult+=v;break;
+case 'multFace':mult+=v*cards.filter(c=>['J','Q','K'].includes(c.rank)).length;break;
+case 'xTwoPair':if(ev.name==='Two Pair')mult*=v;break;
+case 'multBoss':if(S.ante===3||S.ante===7)mult+=v;break;
+case 'xAll':mult*=v;break;
+case 'multHeld':mult+=v*Math.max(0,S.hand.length-cards.length);break;
+case 'chipsRoyal':if(ev.name.includes('Flush')&&ev.name!=='Flush')chips+=v;break;
+case 'multDead':mult+=v*cards.filter(c=>c.rank==='A'||c.rank==='8').length;break;}}
+mult=Math.round(mult*10)/10;return{name:ev.name,chips:Math.round(chips),mult,total:Math.round(chips*mult),notes}}
+function intentText(){const d=dealer();const turns=[
+`⚔️ <b>Intent:</b> ${d.rule}.`,
+`👁️ <b>Intent:</b> the hunt pile gains <b>+2 HP</b> per card after your next hand.`,
+`🪙 <b>Intent:</b> ${d.name} skims <b>$1</b> and sharpens every discarded card (+1 HP).`,
+`⚔️ <b>Intent:</b> ${d.rule}.`];return turns[S.intentIdx%turns.length]}
+function dealerActs(){const d=dealer();const phase=S.intentIdx%4;S.intentIdx++;
+if(phase===1){S.hunt.forEach(c=>c.hp+=2);S.huntNext.forEach(c=>c.hp+=2);return'👁️ The hunt pile sharpens: <span class="bad">+2 HP</span> on every watching card.'}
+if(phase===2){S.money=Math.max(0,S.money-1);S.huntNext.forEach(c=>c.hp+=1);return`🪙 ${d.name} skims $1. Your fresh discards grow teeth (+1 HP).`}
+if(d.kind==='steal'){S.money=Math.max(0,S.money-2);return'🪙 OLD CASINO steals $2 after your hand, smiling at your grandfather.'}
+if(d.kind==='tax'){S.huntNext.forEach(c=>c.hp+=3);return'👁️ MOTHER VEX feeds your discards: <span class="bad">+3 HP</span> each.'}
+return`⚔️ ${d.name} watches. Rule in force: ${d.rule}.`}
+function playHand(){const cards=S.hand.filter(c=>S.sel.has(c.id));if(!cards.length||cards.length>5)return;
+const r=scoreHand(cards);S.score+=r.total;S.totalScore+=r.total;S.handsPlayed++;S.handsLeft--;
+S.lastBurst=r;S.hand=S.hand.filter(c=>!S.sel.has(c.id));S.sel.clear();draw(8);
+S.log=[`🃏 <b>${r.name}</b> — ${fmt(r.chips)} chips × ${r.mult} mult = <b>+${fmt(r.total)}</b>.`+(r.notes.length?' '+r.notes.join('; ')+'.':'')];
+if(S.score>=blind())return winAnte();
+if(S.handsLeft<=0)return failAnte();
+S.log.push(dealerActs());render()}
+function discardSel(){const cards=S.hand.filter(c=>S.sel.has(c.id));
+if(!cards.length||S.discardsLeft<=0)return;S.discardsLeft--;S.discardedThisAnte+=cards.length;S.cardsDiscarded+=cards.length;
+const hpMul=dealer().kind==='finalboss'?2:1;
+cards.forEach(c=>S.huntNext.push({...c,hp:rankVal(c.rank)*8*hpMul}));
+if(has('discardMoney').length)S.money+=cards.length;
+if(dealer().kind==='ferry')S.money=Math.max(0,S.money-cards.length);
+S.hand=S.hand.filter(c=>!S.sel.has(c.id));S.sel.clear();draw(8);S.lastBurst=null;
+S.log=[`👁️ You discard <b>${cards.map(c=>c.rank+c.suit).join(' ')}</b> — they do not leave. They join ${dealer().name}’s hand and will <span class="bad">hunt you next ante</span> (${cards.map(c=>rankVal(c.rank)*8*hpMul+' HP').join(', ')}).`];
+render()}
+function winAnte(){const interest=has('interest').length?Math.floor(S.money/5):0;
+const earn=5+S.handsLeft+has('money').length*3+interest;S.money+=earn;
+if(S.ante===7){S.screen='win';return render()}
+S.log=[`🏆 <b>Blind beaten!</b> +$${earn} (incl. $${S.handsLeft} for unused hands${interest?', $'+interest+' interest':''}). But ${S.huntNext.length} discarded cards are sharpening for ante ${S.ante+2}…`];
+openShop()}
+function failAnte(){S.lives--;if(S.lives<=0){S.screen='lose';return render()}
+S.log=[`💀 <b>Blind missed.</b> ${dealer().name} takes a life. ♥×${S.lives} left — retry ante ${S.ante+1}. Your discards still hunt.`];
+S.huntNext=S.huntNext.concat(S.hunt);S.hunt=[];const keep=S.log;startAnte();S.log=keep.concat(S.log);render()}
+function openShop(){const pool=[...RELICS];const offers=[];
+while(offers.length<3){const r=pool[Math.floor(S.rng()*pool.length)];if(!offers.includes(r))offers.push(r)}
+S.shop=offers;S.screen='shop';render()}
+function buyRelic(i){const r=S.shop[i];const cost=Math.max(1,r.cost-has('discount').length*2+S.auctionTax);
+if(S.money<cost)return;S.money-=cost;S.relics.push(r);S.auctionTax=dealer().kind==='auction'?2:0;
+S.ante++;startAnte();render()}
+function skipShop(){S.money+=2;S.auctionTax=dealer().kind==='auction'?2:0;S.ante++;startAnte();render()}
+function bestSubset(){let best=null;const h=S.hand;
+for(let mask=1;mask<(1<<h.length);mask++){const cs=h.filter((_,i)=>mask>>i&1);if(cs.length>5)continue;
+const r=scoreHand(cs);if(!best||r.total>best.r.total)best={cs,r}}return best}
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+function hud(){return `<div class="topbar"><div class="brand"><b>DEAD HAND</b> · every card you discard hunts you</div>
+<div class="hud">
+<span class="pill"><span class="lab">ANTE</span> <b>${S.ante+1}/8</b></span>
+<span class="pill"><span class="lab">LIVES</span> <b>${'♥'.repeat(Math.max(0,S.lives))}${'♡'.repeat(Math.max(0,3-S.lives))}</b></span>
+<span class="pill"><span class="lab">MONEY</span> <b>$${S.money}</b></span>
+<span class="pill"><span class="lab">RELICS</span> <b>${S.relics.length}/36</b></span>
+<span class="pill"><span class="lab">DECK</span> <b>${240-S.deckPos}/240</b></span>
+<span class="pill"><span class="lab">SEED</span> <b>${S.seed}</b></span></div></div>`}
+function relicStrip(){return `<div class="relics"><span class="lab">RELIC JOKERS ${S.relics.length? '('+S.relics.length+' stacking)':''}:</span>${
+S.relics.length?S.relics.map(r=>`<span class="relic" title="${esc(r.desc)}">${r.icon} <b>${esc(r.name)}</b></span>`).join('')
+:'<span style="color:var(--mut)">none yet — beat a blind, draft 1 of 3 from 36</span>'}</div>`}
+function huntHTML(cards,label){return `<div class="huntrow"><div class="hlab">${label}</div>
+<div class="huntcards">${cards.length?cards.map(c=>`<div class="huntcard" title="${esc(c.name)} — discarded by you, now hunting">
+<div class="eyes">👁 👁</div><div class="r">${c.rank}${c.suit}</div><div class="hp">♥ ${fmt(c.hp)} HP · HUNTS</div></div>`).join('')
+:'<span class="huntempty">Empty — for now. Every card you discard lands here, grows eyes, and strikes next ante.</span>'}</div></div>`}
+function cardHTML(c,i){const sel=S.sel.has(c.id);
+return `<button type="button" class="card foil-${c.foil} ${c.red?'red':''} ${sel?'sel':''}" data-card="${c.id}"
+aria-pressed="${sel}" aria-label="${esc(c.name)}, ${c.chips} chips${c.foilLab?', '+esc(c.foilLab):''}. Press ${i+1} to ${sel?'deselect':'select'}">
+<span class="key">${i+1}</span><div class="corner">${c.rank}<br>${c.suit}</div><div class="suit">${c.suit}</div>
+<div class="cname">${esc(c.name)}<br>${c.chips} chips</div>${c.foilLab?`<div class="tagchip">${c.foilLab}</div>`:''}</button>`}
+function renderTitle(){$('#app').innerHTML=`<div class="center" style="padding-top:16px">
+<div class="brand">A ROGUELIKE CARD GAME IN ONE OFFLINE FILE · NO NETWORK · KEYBOARD + MOUSE</div>
+<h1><span class="dead">DEAD</span> <span class="hand">HAND</span></h1>
+<p class="tag">Every card you discard <b>hunts you</b> 👁👁</p>
+<div class="scale">
+<div class="stat"><div class="n">240</div><div class="l">PROCEDURAL CARDS</div></div>
+<div class="stat"><div class="n">36</div><div class="l">RELIC JOKERS</div></div>
+<div class="stat"><div class="n">12</div><div class="l">RIVAL DEALERS</div></div>
+<div class="stat"><div class="n">8</div><div class="l">ANTES TO SURVIVE</div></div></div>
+<div class="how">
+<div><span class="step">STEP 1 · SCORE</span><br><b>Play poker hands</b> against an escalating blind. Chips × mult explodes with foils and stacking relics.</div>
+<div><span class="step">STEP 2 · BEWARE</span><br><b>Discarding is never free.</b> Thrown cards join the rival’s hand with eyes and HP — and strike next ante.</div>
+<div><span class="step">STEP 3 · DRAFT</span><br><b>Beat the blind, draft 1 of 3 relics</b>, read the dealer’s telegraphed intent, and outlive the Dead Dealer.</div></div>
+<p><label>Seed <input class="seed" id="seedIn" value="${S.seed}" inputmode="numeric" aria-label="Run seed"></label>
+&nbsp;<button type="button" class="bigbtn" id="startBtn">▶ Deal me in — Ante 1</button>
+&nbsp;<button type="button" class="ghost" id="mapBtn">🗺️ Ante map</button></p>
+<p class="roster"><b>The 12 rival dealers:</b> ${DEALERS.map(d=>esc(d.name)).join(' · ')}<br>
+Keys <b>1–8</b> select · <b>Enter</b> play hand · <b>D</b> discard (careful…) · <b>H</b> hint</p></div>`;
+$('#startBtn').onclick=()=>{const v=parseInt($('#seedIn').value,10);newRun(Number.isFinite(v)?v:7);startAnte();render()};
+$('#mapBtn').onclick=()=>{S.screen='map';render()}}
+function renderTable(){const d=dealer(),b=blind(),pct=Math.max(0,Math.min(100,S.score/b*100));
+const selCards=S.hand.filter(c=>S.sel.has(c.id));const preview=selCards.length&&selCards.length<=5?scoreHand(selCards):null;
+const huntAll=S.hunt.concat(S.huntNext);
+$('#app').innerHTML=hud()+`<div class="table">
+<div class="rival">
+<div class="dealer"><div class="face" aria-hidden="true"><div class="hat"></div><div class="eye l"></div><div class="eye r"></div><div class="mouth"></div></div>
+<div class="dname">${esc(d.name)}</div><div class="dtitle">${esc(d.title)}<br>1 of 12 rival dealers</div></div>
+<div><div class="intent"><span class="lab">⚠ TELEGRAPHED INTENT — READ BEFORE YOU DISCARD</span><br>${intentText()}</div>
+${huntHTML(huntAll,`👁 RIVAL’S HAND — YOUR DISCARDS, HUNTING (${huntAll.length} cards · ${fmt(huntAll.reduce((a,c)=>a+c.hp,0))} total HP · strike next ante)`)}</div>
+<div class="blindbox"><div class="lab">ANTE ${S.ante+1}/8 ${S.ante===3||S.ante===7?'· ☠ BOSS DEALER':''} — BEAT THE BLIND</div>
+<div class="blind">${fmt(b)}</div><div class="bar" role="progressbar" aria-valuenow="${Math.round(pct)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%"></i></div>
+<div class="prog">Score <b>${fmt(Math.max(0,S.score))}</b> / ${fmt(b)} · ${Math.round(pct)}%</div>
+<div class="prog">🃏 Hands <b>${S.handsLeft}</b> · 🗑 Discards <b>${S.discardsLeft}</b></div></div></div>
+<div class="scoreburst">${S.lastBurst?`<span class="burst"><span class="hname">${esc(S.lastBurst.name).toUpperCase()}</span>
+ <span class="chips">${fmt(S.lastBurst.chips)} chips</span> × <span class="mult">${S.lastBurst.mult} mult</span> = <span class="tot">${fmt(S.lastBurst.total)}</span></span>`
+:preview?`<span class="burst"><span class="hname">${esc(preview.name).toUpperCase()} PREVIEW</span>
+ <span class="chips">${fmt(preview.chips)} chips</span> × <span class="mult">${preview.mult} mult</span> = <span class="tot">${fmt(preview.total)}</span></span>`
+:'<span style="color:#cfe8d8;font-size:17px">Select up to 5 cards — poker hands score chips × mult. Discards hunt.</span>'}</div>
+<div class="handlab"><span class="t">YOUR HAND (${S.hand.length} cards · deck ${240-S.deckPos} left)</span>
+<span class="sel">${selCards.length?selCards.length+' selected: '+selCards.map(c=>c.rank+c.suit).join(' '):'nothing selected'}</span></div>
+<div class="hand">${S.hand.map(cardHTML).join('')}</div>
+<div class="actions">
+<button type="button" class="act play" id="playBtn" ${!selCards.length||selCards.length>5?'disabled':''}>▶ Play hand (Enter)</button>
+<button type="button" class="act disc" id="discBtn" ${!selCards.length||S.discardsLeft<=0?'disabled':''}>👁 Discard — it will hunt (D)</button>
+<button type="button" class="act util" id="hintBtn">💡 Hint: best hand (H)</button>
+<button type="button" class="act util" id="sortBtn">↕ Sort hand</button>
+<button type="button" class="act util" id="mapBtn2">🗺️ Map</button></div>
+${relicStrip()}
+<div class="log" role="status">${S.log.join('<br>')}</div></div>`;
+document.querySelectorAll('[data-card]').forEach(el=>el.onclick=()=>toggleCard(+el.dataset.card));
+$('#playBtn').onclick=playHand;$('#discBtn').onclick=discardSel;
+$('#hintBtn').onclick=()=>{const best=bestSubset();if(best){S.sel=new Set(best.cs.map(c=>c.id));
+S.log=[`💡 Best available: <b>${best.r.name}</b> for <b>${fmt(best.r.total)}</b> (${fmt(best.r.chips)} × ${best.r.mult}). Playing is still your call.`]}render()};
+$('#sortBtn').onclick=()=>{S.hand.sort((a,b)=>a.suitName.localeCompare(b.suitName)||rankNum(b.rank)-rankNum(a.rank));render()};
+$('#mapBtn2').onclick=()=>{S.screen='map';S.returnTo='table';render()}}
+function toggleCard(id){S.sel.has(id)?S.sel.delete(id):(S.sel.size<5&&S.sel.add(id));render()}
+function renderShop(){$('#app').innerHTML=hud()+`<h2>⚰️ The <span class="g">Relic Draft</span></h2>
+<p class="sub">Ante ${S.ante+1} beaten. Choose <b>1 of 3</b> relic jokers (36 exist, they stack) — or skip for +$2.
+${S.huntNext.length?`<br>👁 Meanwhile <b>${S.huntNext.length} discarded cards</b> (${fmt(S.huntNext.reduce((a,c)=>a+c.hp,0))} HP) are sharpening for ante ${S.ante+2}.`:''}</p>
+<div class="shop">${S.shop.map((r,i)=>{const cost=Math.max(1,r.cost-has('discount').length*2+S.auctionTax);
+return `<div class="offer"><div class="icon">${r.icon}</div><div class="rar">${r.rarity.toUpperCase()} RELIC ${r.id+1}/36</div>
+<div class="rname">${esc(r.name)}</div><p>${esc(r.desc)}</p><div class="cost">Cost <b>$${cost}</b> · you hold $${S.money}</div>
+<button type="button" class="bigbtn" data-buy="${i}" ${S.money<cost?'disabled style="opacity:.45"':''}>Take ${esc(r.name)}</button></div>`}).join('')}</div>
+<p class="center" style="margin-top:18px"><button type="button" class="ghost" id="skipBtn">Skip draft (+$2) → Ante ${S.ante+2}</button></p>
+${relicStrip()}<div class="log" role="status">${S.log.join('<br>')}</div>`;
+document.querySelectorAll('[data-buy]').forEach(el=>el.onclick=()=>buyRelic(+el.dataset.buy));
+$('#skipBtn').onclick=skipShop}
+function renderMap(){$('#app').innerHTML=hud()+`<h2>🗺️ Eight Antes, <span class="g">Twelve Dealers</span></h2>
+<p class="sub">Blinds escalate ${fmt(BLINDS[0])} → ${fmt(BLINDS[7])}. 8 of the 12 rival dealers are dealt into each run; bosses hold antes 4 and 8. Your discards travel with you.</p>
+<div class="map">${S.antes.map((d,i)=>`<div class="node ${i===S.ante?'cur':''} ${i<S.ante?'done':''} ${i===3||i===7?'boss':''}">
+<div class="ante">ANTE ${i+1}/8 ${i===3||i===7?'· ☠ BOSS':''}</div><div class="who">${esc(d.name)}</div>
+<div style="font-size:13.5px;color:var(--mut);font-style:italic">${esc(d.title)}</div>
+<div class="bl">Blind ${fmt(BLINDS[i])}</div><div style="font-size:14px">👁 ${esc(d.rule)}</div>
+<div class="st">${i<S.ante?'✓ BEATEN':i===S.ante?'▶ YOU ARE HERE':'🔒 LOCKED'}</div></div>`).join('')}</div>
+<p class="center"><button type="button" class="bigbtn" id="backBtn">${S.returnTo==='table'?'← Back to the table':S.ante>0?'▶ Play Ante '+(S.ante+1):'▶ Start Ante 1'}</button></p>`;
+$('#backBtn').onclick=()=>{if(S.returnTo==='table'){S.screen='table';S.returnTo=null;render()}else{startAnte();render()}}}
+function renderEnd(win){$('#app').innerHTML=hud()+`<div class="endbox">
+<p class="big">${win?'🏆 DEAD HAND, <span style="color:var(--gold)">BEATEN</span>':'💀 THE DISCARD <span style="color:var(--blood)">WINS</span>'}</p>
+<p>${win?'You outlived all 8 antes and faced down THE DEAD DEALER — who was you all along. The hunt pile finally closes its eyes.'
+:`${esc(dealer().name)} collects. ${S.cardsDiscarded} cards you threw away came back for you. That is the whole game, and it worked.`}</p>
+<p>Seed <b>${S.seed}</b> · Antes beaten <b>${win?8:S.ante}/8</b> · Hands played <b>${S.handsPlayed}</b> ·
+Cards discarded (and hunted by) <b>${S.cardsDiscarded}</b> · Relics <b>${S.relics.length}/36</b> · Total score <b>${fmt(S.totalScore)}</b></p>
+${relicStrip()}
+<p style="margin-top:20px"><button type="button" class="bigbtn" id="againBtn">↻ New run (seed ${S.seed+1})</button></p></div>`;
+$('#againBtn').onclick=()=>{newRun(S.seed+1);startAnte();render()}}
+function render(){if(S.screen==='title')renderTitle();else if(S.screen==='table')renderTable();
+else if(S.screen==='shop')renderShop();else if(S.screen==='map')renderMap();
+else if(S.screen==='win')renderEnd(true);else if(S.screen==='lose')renderEnd(false)}
+document.addEventListener('keydown',e=>{if(!S||S.screen!=='table')return;
+if(e.key>='1'&&e.key<='8'){const c=S.hand[+e.key-1];if(c)toggleCard(c.id)}
+else if(e.key==='Enter')playHand();else if(e.key==='d'||e.key==='D')discardSel();
+else if(e.key==='h'||e.key==='H')$('#hintBtn')&&$('#hintBtn').click()});
+/* ---- deterministic staged screenshots + autotest ---- */
+function stage(shot){newRun(7);
+if(shot==='cover'){S.ante=3;startAnte();S.relics=[RELICS[35],RELICS[0],RELICS[32],RELICS[14]];
+S.hunt=[{rank:'Q',suit:'♠',hp:80,name:'Q♠'},{rank:'9',suit:'♥',hp:72,name:'9♥'},{rank:'K',suit:'♦',hp:80,name:'K♦'},{rank:'4',suit:'♣',hp:32,name:'4♣'},{rank:'A',suit:'♠',hp:88,name:'A♠'}];
+S.huntNext=[];S.money=23;S.lives=3;S.score=2850;
+S.hand=[{id:901,rank:'A',suit:'♠',suitName:'Spades',red:false,foil:'prism',foilLab:'◆ PRISM ×1.5 mult',chips:11,edition:'of Graves',name:'A♠ of Graves'},
+{id:902,rank:'A',suit:'♥',suitName:'Hearts',red:true,foil:'holo',foilLab:'✦ HOLO +4 mult',chips:11,edition:'of Embers',name:'A♥ of Embers'},
+{id:903,rank:'8',suit:'♠',suitName:'Spades',red:false,foil:'gilt',foilLab:'★ GILT +10 chips',chips:18,edition:'of Teeth',name:'8♠ of Teeth'},
+{id:904,rank:'8',suit:'♦',suitName:'Diamonds',red:true,foil:'plain',foilLab:'',chips:8,edition:'',name:'8♦'},
+{id:905,rank:'K',suit:'♠',suitName:'Spades',red:false,foil:'gilt',foilLab:'★ GILT +10 chips',chips:20,edition:'of Stars',name:'K♠ of Stars'},
+{id:906,rank:'7',suit:'♥',suitName:'Hearts',red:true,foil:'plain',foilLab:'',chips:7,edition:'',name:'7♥'},
+{id:907,rank:'3',suit:'♣',suitName:'Clubs',red:false,foil:'holo',foilLab:'✦ HOLO +4 mult',chips:3,edition:'of Tides',name:'3♣ of Tides'},
+{id:908,rank:'J',suit:'♦',suitName:'Diamonds',red:true,foil:'plain',foilLab:'',chips:10,edition:'',name:'J♦'}];
+S.sel=new Set([901,902,903,904,905]);S.lastBurst=scoreHand(S.hand.slice(0,5));S.handsLeft=2;S.discardsLeft=1;
+S.log=['🃏 <b>Two Pair — the Dead Man’s Hand (Aces &amp; 8s)</b> detonates. 👁 But 5 discarded cards (352 HP) are watching from the rival’s hand…'];
+S.screen='table'}
+else if(shot==='shop'){S.ante=2;startAnte();S.relics=[RELICS[0],RELICS[14]];S.money=19;
+S.huntNext=[{rank:'Q',suit:'♠',hp:80},{rank:'6',suit:'♥',hp:48},{rank:'K',suit:'♣',hp:80}];
+S.shop=[RELICS[15],RELICS[4],RELICS[35]];S.log=['🏆 <b>Blind beaten!</b> Draft a relic before your discards strike.'];S.screen='shop'}
+else if(shot==='map'){S.ante=3;S.relics=[RELICS[0],RELICS[32]];S.money=17;S.screen='map'}
+else if(shot==='boss'){S.ante=7;startAnte();S.relics=[RELICS[32],RELICS[15],RELICS[25],RELICS[4],RELICS[14]];
+S.hunt=[{rank:'A',suit:'♠',hp:176,name:'A♠'},{rank:'K',suit:'♥',hp:160,name:'K♥'},{rank:'Q',suit:'♦',hp:160,name:'Q♦'},{rank:'8',suit:'♣',hp:128,name:'8♣'},{rank:'J',suit:'♠',hp:160,name:'J♠'},{rank:'9',suit:'♦',hp:144,name:'9♦'}];
+S.money=31;S.score=88400;S.handsLeft=3;S.discardsLeft=2;
+S.log=['☠ <b>THE DEAD DEALER</b> — boss of the eighth ante. He is you. Every discard hunts at double HP.'];
+S.screen='table'}
+render()}
+function autotest(){const out=[];const ok=(n,c)=>out.push((c?'PASS':'FAIL')+' '+n);
+newRun(7);ok('deck is 240 procedural cards',S.deck.length===240);
+ok('240 unique card ids',new Set(S.deck.map(c=>c.id)).size===240);
+ok('36 relic jokers',RELICS.length===36);ok('12 rival dealers',DEALERS.length===12);
+ok('8 antes, bosses at 4 and 8',S.antes.length===8&&S.antes[3].kind==='boss'&&S.antes[7].kind==='finalboss');
+const mk=(rank,suit)=>({rank,suit,suitName:'x',red:false,foil:'plain',foilLab:'',chips:rankVal(rank),name:rank+suit});
+ok('royal flush detected',evaluate([mk('10','♠'),mk('J','♠'),mk('Q','♠'),mk('K','♠'),mk('A','♠')]).name==='Royal Flush');
+ok('full house detected',evaluate([mk('K','♠'),mk('K','♥'),mk('K','♦'),mk('2','♣'),mk('2','♠')]).name==='Full House');
+ok('wheel straight detected',evaluate([mk('A','♠'),mk('2','♥'),mk('3','♦'),mk('4','♣'),mk('5','♠')]).name==='Straight');
+startAnte();ok('hand of 8 dealt',S.hand.length===8);
+const before=S.huntNext.length;S.sel=new Set([S.hand[0].id,S.hand[1].id]);discardSel();
+ok('discard joins hunt pile with HP',S.huntNext.length===before+2&&S.huntNext.every(c=>c.hp>0));
+/* greedy full-run simulation through the real rules */
+let steps=0;while(!['win','lose'].includes(S.screen)&&steps<400){steps++;
+if(S.screen==='shop'){const afford=S.shop.findIndex(r=>S.money>=r.cost);afford>=0?buyRelic(afford):skipShop()}
+else if(S.screen==='table'){const best=bestSubset();
+if(best&&best.r.total>0){S.sel=new Set(best.cs.map(c=>c.id));playHand()}
+else if(S.discardsLeft>0){S.sel=new Set([S.hand[0].id]);discardSel()}
+else{S.sel=new Set([S.hand[0].id]);playHand()}}
+else break}
+ok('full simulated run terminates ('+S.screen+', ante '+(S.ante+1)+', '+steps+' steps)',['win','lose'].includes(S.screen));
+ok('score is finite',Number.isFinite(S.totalScore));
+const pass=out.every(l=>l.startsWith('PASS'));
+document.body.innerHTML=`<div id="autotest">DEAD HAND AUTOTEST ${pass?'PASS':'FAIL'}\n${out.join('\n')}\nseed=7 totalScore=${fmt(S.totalScore)} hands=${S.handsPlayed} discardsHunted=${S.cardsDiscarded}</div>`;
+document.title='AUTOTEST '+(pass?'PASS':'FAIL')}
+const q=new URLSearchParams(location.search);
+if(q.get('autotest')==='1')autotest();
+else if(q.get('shot'))stage(q.get('shot'));
+else{newRun(parseInt(q.get('seed')||'7',10)||7);render()}
+</script>
+</body></html>
